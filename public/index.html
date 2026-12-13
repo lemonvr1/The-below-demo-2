@@ -1,1 +1,73 @@
-
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080d0c"><title>THE BELOW — Site 09</title>
+<link rel="stylesheet" href="./style.css">
+<script src="/socket.io/socket.io.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body>
+<div id="boot" class="screen">
+ <div class="brand">THE <span>BELOW</span></div><div class="subtitle">SITE 09 // FIELD OPERATIONS</div>
+ <input id="playerName" maxlength="18" placeholder="PLAYER NAME" value="Lemon">
+ <div class="row"><button id="singleBtn">SINGLE PLAYER</button><button id="multiBtn">MULTIPLAYER</button></div>
+ <div id="multiPanel" class="hidden panel">
+  <button id="hostBtn">HOST SESSION</button>
+  <div class="row"><input id="roomCode" maxlength="4" placeholder="4-LETTER CODE"><button id="joinBtn">JOIN</button></div>
+  <div id="roomStatus">Host a room or enter your friend's code.</div>
+ </div>
+ <div class="row"><button id="endlessBtn">ENDLESS MODE</button><button id="sandboxBtn">SANDBOX MODE</button></div>
+ <button id="storyBtn" class="muted">STORY MODE — COMING SOON</button>
+ <div class="row"><button id="settingsBtn" class="muted">SETTINGS</button><button id="enterBtn">ENTER FOREST</button></div>
+ <div class="bootnote">WEBXR · DESKTOP FALLBACK · MEDIUM GRAPHICS</div>
+</div>
+<div id="hud" class="hidden">
+ <div class="topbar"><span class="site">SITE 09</span><span id="clock">DAY 01 · 08:00</span><span id="weatherLabel">CLEAR</span><span id="roomLabel">SOLO</span></div>
+ <div class="status">
+  <div><label>HEALTH</label><b id="healthText">100</b><i><em id="healthBar"></em></i></div>
+  <div><label>HUNGER</label><b id="hungerText">100</b><i><em id="hungerBar"></em></i></div>
+  <div><label>THIRST</label><b id="thirstText">100</b><i><em id="thirstBar"></em></i></div>
+  <div><label>TEMP</label><b id="tempText">NORMAL</b><i><em id="tempBar"></em></i></div>
+ </div>
+ <div id="hint">WASD move · mouse look · E interact · TAB sandbox</div>
+ <div id="players"></div>
+ <div class="bottom"><button id="phoneBtn">PHONE [P]</button><button id="sandboxToggle">SANDBOX [TAB]</button><button id="settingsInGame">SETTINGS</button></div>
+</div>
+<div id="sandbox" class="hidden panel">
+ <div class="panelTitle">FIELD TESTING <small>DEMO SANDBOX</small></div>
+ <div class="grid">
+  <button data-action="wanderer">SPAWN WANDERER</button><button data-action="screecher">SPAWN SCREECHER</button>
+  <button data-action="brute">SPAWN BRUTE</button><button data-action="watcher">SPAWN WATCHER</button>
+  <button data-action="rain">RAIN</button><button data-action="fog">FOG</button>
+  <button data-action="storm">STORM</button><button data-action="clear">CLEAR</button>
+  <button data-action="day">ADVANCE TIME</button><button data-action="reset">RESET SURVIVAL</button>
+  <button data-action="supply">SUPPLY DROP</button><button data-action="survivor">FIND SURVIVOR</button>
+  <button data-action="friendly">TOGGLE FRIENDLY FIRE</button><button data-action="save">SAVE GAME</button>
+  <button data-action="load">LOAD GAME</button><button data-action="dev">DEV MODE</button>
+ </div><div class="panelFoot">Host controls shared world settings. Multiplayer syncs players and shared pickups.</div>
+</div>
+<div id="phone" class="hidden panel">
+ <div class="panelTitle">SITE 09 FIELD PHONE <small id="battery">BATTERY 100%</small></div>
+ <div class="grid">
+  <button data-app="map">MAP</button><button data-app="contacts">CONTACTS</button>
+  <button data-app="journal">JOURNAL</button><button data-app="radio">RADIO</button>
+  <button data-app="camera">CAMERAS</button><button data-app="feed">BORED?</button>
+  <button data-app="flashlight">FLASHLIGHT</button><button data-app="call">CALL TEAM</button>
+ </div><div id="phoneContent">A field device issued to all Site 09 personnel.</div>
+ <button id="closePhone">CLOSE PHONE</button>
+</div>
+<div id="settings" class="hidden panel">
+ <div class="panelTitle">SETTINGS</div>
+ <label>Graphics <select id="graphics"><option>Low</option><option selected>Medium</option><option>High</option><option>Ultra</option><option>Extreme</option></select></label>
+ <label>Movement <select id="turnMode"><option>Smooth</option><option>Snap</option></select></label>
+ <label><input id="seated" type="checkbox" checked> Seated mode / comfort height</label>
+ <label><input id="voiceToggle" type="checkbox"> Proximity voice (microphone permission required)</label>
+ <button id="closeSettings">CLOSE</button>
+</div>
+<div id="devPanel" class="hidden panel">
+ <div class="panelTitle">DEVELOPER MODE <small>ACCESS GRANTED</small></div>
+ <div class="grid" id="devToggles"></div><div id="perf">FPS: --</div>
+ <button id="closeDev">CLOSE DEV PANEL</button>
+</div>
+<div id="reticle">+</div><div id="toast"></div>
+<script type="module" src="./main.js"></script>
+</body></html>
