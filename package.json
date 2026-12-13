@@ -1,0 +1,14 @@
+{
+  "name": "the-below-demo2",
+  "version": "0.3.0",
+  "private": true,
+  "description": "THE BELOW \u2014 multiplayer-first WebXR survival horror demo",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  }
+}
